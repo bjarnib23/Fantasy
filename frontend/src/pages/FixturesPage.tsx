@@ -75,7 +75,7 @@ export default function FixturesPage() {
 
               {/* Middle */}
               <div className="text-center w-20">
-                {f.finished && f.team_h_score != null ? (
+                {f.team_h_score != null ? (
                   <div className="text-lg font-black text-[#37003c]">
                     {f.team_h_score} – {f.team_a_score}
                   </div>
