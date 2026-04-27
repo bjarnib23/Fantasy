@@ -66,7 +66,54 @@ export interface PlayerListItem {
   form: number
   selected_by_percent: number
   ict_index: number
+  team_id: number
   team_short: string
+}
+
+export interface PlayerDetail {
+  id: number
+  first_name: string
+  second_name: string
+  web_name: string
+  position: Position
+  price: number
+  total_points: number
+  form: number
+  selected_by_percent: number
+  ict_index: number
+  influence: number
+  creativity: number
+  threat: number
+  goals_scored: number
+  assists: number
+  clean_sheets: number
+  bonus: number
+  minutes: number
+  goals_conceded: number
+  saves: number
+  yellow_cards: number
+  red_cards: number
+  team_id: number
+  team_name: string
+  team_short: string
+  history: Array<{
+    gameweek_name: string
+    total_points: number
+    minutes: number
+    goals_scored: number
+    assists: number
+    clean_sheets: number
+    bonus: number
+    value: number
+    goals_conceded: number
+    saves: number
+    yellow_cards: number
+    red_cards: number
+  }>
+  rating: {
+    overall: number
+    components: Record<string, number>
+  }
 }
 
 export interface Fixture {
@@ -109,6 +156,7 @@ export const api = {
   getTeam: (id: number) => request<TeamResponse>(`/team/${id}/`),
   getTransfers: (id: number, budget: number) =>
     request<TransferSuggestion[]>(`/transfers/${id}/?budget=${budget}`),
+  getPlayer: (id: number) => request<PlayerDetail>(`/players/${id}/`),
   getPlayers: (params?: { position?: number; team?: number }) => {
     const qs = new URLSearchParams()
     if (params?.position) qs.set('position', String(params.position))

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { api } from '../api/client'
 import type { PlayerListItem } from '../api/client'
+import PlayerModal from '../components/PlayerModal'
 
 const POSITIONS = [
   { value: '', label: 'All' },
@@ -17,6 +18,7 @@ export default function PlayersPage() {
   const [position, setPosition] = useState('')
   const [search, setSearch] = useState('')
   const [loading, setLoading] = useState(true)
+  const [selectedPlayerId, setSelectedPlayerId] = useState<number | null>(null)
 
   useEffect(() => {
     setLoading(true)
@@ -76,7 +78,11 @@ export default function PlayersPage() {
             </thead>
             <tbody>
               {filtered.map((p, i) => (
-                <tr key={p.id} className={i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
+                <tr
+                  key={p.id}
+                  className={`cursor-pointer hover:bg-purple-50 transition-colors ${i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}`}
+                  onClick={() => setSelectedPlayerId(p.id)}
+                >
                   <td className="px-4 py-2.5 font-medium text-[#37003c]">
                     {p.web_name}
                     <span className="text-gray-400 text-xs ml-2">{p.team_short}</span>
@@ -95,6 +101,10 @@ export default function PlayersPage() {
             <p className="text-center text-gray-400 py-8">No players found.</p>
           )}
         </div>
+      )}
+
+      {selectedPlayerId && (
+        <PlayerModal playerId={selectedPlayerId} onClose={() => setSelectedPlayerId(null)} />
       )}
     </div>
   )

@@ -17,6 +17,7 @@ class PlayerHistorySerializer(serializers.ModelSerializer):
 
 class PlayerDetailSerializer(serializers.ModelSerializer):
     price = serializers.FloatField()
+    team_id = serializers.IntegerField(source='team.id')
     team_name = serializers.CharField(source='team.name')
     team_short = serializers.CharField(source='team.short_name')
     history = PlayerHistorySerializer(many=True)
@@ -31,13 +32,14 @@ class PlayerDetailSerializer(serializers.ModelSerializer):
             'goals_scored', 'assists', 'clean_sheets', 'bonus',
             'minutes', 'goals_conceded', 'saves',
             'yellow_cards', 'red_cards',
-            'team_name', 'team_short',
+            'team_id', 'team_name', 'team_short',
             'history',
         ]
 
 
 class PlayerListSerializer(serializers.ModelSerializer):
     price = serializers.FloatField()
+    team_id = serializers.IntegerField(source='team.id')
     team_short = serializers.CharField(source='team.short_name')
 
     class Meta:
@@ -45,5 +47,5 @@ class PlayerListSerializer(serializers.ModelSerializer):
         fields = [
             'id', 'web_name', 'position', 'price',
             'total_points', 'form', 'selected_by_percent',
-            'ict_index', 'team_short',
+            'ict_index', 'team_id', 'team_short',
         ]
