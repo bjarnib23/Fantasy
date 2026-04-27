@@ -6,6 +6,9 @@ from fpl_data.models import Gameweek, PremTeam, Player, Fixture, PlayerHistory
 class Command(BaseCommand):
     help = 'Fetch latest FPL data and sync to database'
 
+    def add_arguments(self, parser):
+        parser.add_argument('--no-history', action='store_true', help='Skip player history sync')
+
     def handle(self, *args, **options):
         self.stdout.write('Fetching bootstrap data...')
         data = get_bootstrap()
@@ -14,7 +17,8 @@ class Command(BaseCommand):
         self._sync_teams(data['teams'])
         self._sync_players(data['elements'])
         self._sync_fixtures()
-        self._sync_player_histories(data['elements'])
+        if not options['no_history']:
+            self._sync_player_histories(data['elements'])
 
         self.stdout.write(self.style.SUCCESS('FPL data sync complete'))
 
