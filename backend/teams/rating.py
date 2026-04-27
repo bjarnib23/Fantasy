@@ -74,8 +74,8 @@ def _balance_score(player, recent_gw_ids):
 
 
 def _captaincy_score(player):
-    """ICT index scaled: 60 → 100."""
-    return min(float(player.ict_index) / 60 * 100, 100)
+    """ICT index scaled: season total of 300 → 100."""
+    return min(float(player.ict_index) / 300 * 100, 100)
 
 
 def rate_player(player, upcoming_gameweek_ids, recent_gw_ids):

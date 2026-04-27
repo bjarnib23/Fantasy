@@ -81,6 +81,8 @@ class Fixture(models.Model):
     team_a_difficulty = models.IntegerField()
     kickoff_time = models.DateTimeField(null=True, blank=True)
     finished = models.BooleanField(default=False)
+    team_h_score = models.IntegerField(null=True, blank=True)
+    team_a_score = models.IntegerField(null=True, blank=True)
     is_blank = models.BooleanField(default=False)
     is_double = models.BooleanField(default=False)
 

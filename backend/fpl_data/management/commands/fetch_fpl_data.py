@@ -103,6 +103,8 @@ class Command(BaseCommand):
                     'team_a_difficulty': f['team_a_difficulty'],
                     'kickoff_time': f.get('kickoff_time'),
                     'finished': f['finished'],
+                    'team_h_score': f.get('team_h_score'),
+                    'team_a_score': f.get('team_a_score'),
                 },
             )
             count += 1

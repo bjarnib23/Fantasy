@@ -19,7 +19,7 @@ class FixtureSerializer(serializers.ModelSerializer):
             'home_team_name', 'home_team_short',
             'away_team_name', 'away_team_short',
             'team_h_difficulty', 'team_a_difficulty',
-            'kickoff_time', 'finished', 'is_blank', 'is_double',
+            'kickoff_time', 'finished', 'team_h_score', 'team_a_score', 'is_blank', 'is_double',
         ]
 
 

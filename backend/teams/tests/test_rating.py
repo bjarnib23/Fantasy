@@ -111,15 +111,15 @@ class TestBalanceScore:
 
 class TestCaptaincyScore:
     def test_scales_ict(self, db, player):
-        # ict_index=50 → 50/60*100 ≈ 83.3
+        # ict_index=50 → 50/300*100 ≈ 16.7
         score = _captaincy_score(player)
-        assert abs(score - 83.3) < 1
+        assert abs(score - 16.7) < 1
 
     def test_capped_at_100(self, db, team):
         p = Player.objects.create(
             id=98, first_name='X', second_name='X', web_name='X',
             team=team, position=Player.POSITION_MID,
-            now_cost=80, total_points=50, ict_index=200.0,
+            now_cost=80, total_points=50, ict_index=400.0,
         )
         assert _captaincy_score(p) == 100.0
 
