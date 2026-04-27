@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+:root {
+  --fpl-purple: #37003c;
+  --fpl-green: #00ff87;
+  --fpl-bg: #f8f9fa;
+}
+
+body {
+  background-color: var(--fpl-bg);
+  font-family: system-ui, -apple-system, sans-serif;
+}
